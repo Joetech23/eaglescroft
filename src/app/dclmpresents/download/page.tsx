@@ -1,10 +1,15 @@
 import type { Metadata } from 'next';
 import { GetForm } from '@/components/dclm/GetForm';
-import { GROUP_URL, SIZE, VERSION, WHATSAPP_URL } from '@/lib/dclm/site';
+import { latestRelease } from '@/lib/dclm/release';
+import { GROUP_URL, WHATSAPP_URL } from '@/lib/dclm/site';
 
 export const metadata: Metadata = { title: 'Get it free', description: 'Get the free download link for DCLM Present by email or WhatsApp.' };
 
-export default function Download() {
+/** Rebuilt at most every 5 minutes, so a new GitHub release shows here by itself. */
+export const revalidate = 300;
+
+export default async function Download() {
+  const { version, size } = await latestRelease();
   return (
     <div className="dl">
       <section className="dl-top">
@@ -12,8 +17,8 @@ export default function Download() {
           <h1>Get DCLM Present, free</h1>
           <p>We will send you the download link. Open it on the Windows computer you use for the service.</p>
           <dl>
-            <div><dt>Version</dt><dd>{VERSION}</dd></div>
-            <div><dt>Download</dt><dd>{SIZE}</dd></div>
+            <div><dt>Version</dt><dd>{version}</dd></div>
+            <div><dt>Download</dt><dd>{size}</dd></div>
             <div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
             <div><dt>Price</dt><dd>Free</dd></div>
           </dl>

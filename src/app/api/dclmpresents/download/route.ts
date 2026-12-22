@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
-import { DOWNLOAD_URL, GROUP_URL, SIZE, VERSION, https } from '@/lib/dclm/site';
+import { latestRelease, type Release } from '@/lib/dclm/release';
+import { GROUP_URL, https } from '@/lib/dclm/site';
 import { createServiceClient } from '@/lib/portal/supabase';
 
 /** DCLM Present: emails the download link through Eaglescroft's Resend domain and records the request in Supabase. */
@@ -37,7 +38,7 @@ const resend = (path: string, key: string, body: object, extra: Record<string, s
     signal: AbortSignal.timeout(12_000),
   });
 
-function letter(link: string, pack: string) {
+function letter({ url: link, version: VERSION, size: SIZE }: Release, pack: string) {
   const steps = [
     'Open the link on a Windows 10 or 11 computer.',
     'Double-click the file. If Windows shows a blue warning, press "More info", then "Run anyway".',
@@ -62,7 +63,9 @@ export async function POST(req: Request) {
 
   const key = process.env.RESEND_API_KEY;
   const from = process.env.DCLM_MAIL_FROM || 'DCLM Present <dclmpresent@eaglescroft.com.ng>';
-  const link = https(process.env.DCLM_DOWNLOAD_URL || DOWNLOAD_URL);
+  // DCLM_DOWNLOAD_URL in Vercel pins a link by hand; otherwise the newest GitHub release is used.
+  const release = await latestRelease();
+  const link = https(process.env.DCLM_DOWNLOAD_URL || release.url);
   if (!key || !link) {
     console.error('DCLM Present download email is not set up. Fill in RESEND_API_KEY and DCLM_DOWNLOAD_URL.');
     return json(503, { error: 'Email downloads are not switched on yet. Please check back soon.' });
@@ -77,7 +80,7 @@ export async function POST(req: Request) {
   // The same address within five minutes gets one email, even after a double press.
   const id = createHash('sha256').update(`${email}|${Math.floor(Date.now() / 300_000)}`).digest('hex').slice(0, 40);
   try {
-    const r = await resend('/emails', key, { from, to: [email], subject: 'Your DCLM Present download link', ...letter(link, https(process.env.DCLM_RETREAT_PACK_URL)), tags: [{ name: 'site', value: 'dclmpresents' }] }, { 'Idempotency-Key': `dclm-download/${id}` });
+    const r = await resend('/emails', key, { from, to: [email], subject: 'Your DCLM Present download link', ...letter({ ...release, url: link }, https(process.env.DCLM_RETREAT_PACK_URL)), tags: [{ name: 'site', value: 'dclmpresents' }] }, { 'Idempotency-Key': `dclm-download/${id}` });
     if (!r.ok) {
       console.error('Resend refused the DCLM Present email:', r.status, (await r.text()).slice(0, 300));
       return json(502, { error: 'The link was not sent. Check the address, then try again in a minute.' });
