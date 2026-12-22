@@ -81,6 +81,7 @@ export default function Tutorial() {
           <section id="problems" aria-labelledby="problems-h">
             <div className="tut-head"><h2 id="problems-h">When something goes wrong</h2></div>
             <div className="faq">{PROBLEMS.map(([q, a]) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}</div>
+            <p className="stuck">Still not working? <Link href="/dclmpresents/feedback#problem">Tell us what happened</Link>.</p>
           </section>
         </div>
       </div>

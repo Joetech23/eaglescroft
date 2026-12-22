@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { GROUP_URL } from '@/lib/dclm/site';
 import { Menu } from './Menu';
 
-const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#voice', 'Voice'], ['/dclmpresents/retreat', 'December Retreat'], ['/dclmpresents/tutorial', 'Tutorial']];
+const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#voice', 'Voice'], ['/dclmpresents/retreat', 'December Retreat'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/feedback', 'Feedback']];
 
 export function Header() {
   return (
@@ -30,6 +30,7 @@ export function Footer() {
         <Link href="/dclmpresents/retreat">December Retreat</Link>
         <Link href="/dclmpresents/tutorial">Tutorial</Link>
         <Link href="/dclmpresents/download">Download</Link>
+        <Link href="/dclmpresents/feedback">Feedback</Link>
         {GROUP_URL && <a href={GROUP_URL} target="_blank" rel="noopener noreferrer">WhatsApp group</a>}
       </nav>
     </footer>
