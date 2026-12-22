@@ -23,7 +23,7 @@ export default function Retreat({ searchParams }: { searchParams: { line?: strin
           </ol>
           <Link href="/dclmpresents/download" className="btn btn-red">Get it free</Link>
         </div>
-        <Image src="/dclmpresents/shots/show-verse.webp" alt="DCLM Present with Friday’s order of service on the left, John 17:17 on air, and the retreat sessions on the right" width={2000} height={1125} sizes="(max-width: 900px) 100vw, 760px" className="shot" />
+        <Image unoptimized src="/dclmpresents/shots/show-verse.webp" alt="DCLM Present with Friday’s order of service on the left, John 17:17 on air, and the retreat sessions on the right" width={2000} height={1125} sizes="(max-width: 900px) 100vw, 760px" className="shot" />
       </section>
     </>
   );

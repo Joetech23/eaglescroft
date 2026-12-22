@@ -44,7 +44,7 @@ export default function Tutorial() {
               <p className="tut-intro">{g.intro}</p>
               {g.id === 'screen' && (
                 <div className="map">
-                  <a className="zoom" href="/dclmpresents/tutorial/screen.webp" target="_blank" title="Open the picture full size"><Image src="/dclmpresents/tutorial/screen.webp" alt="The main screen of DCLM Present, with its parts numbered to match the list below" width={1920} height={1080} sizes="(max-width: 860px) 100vw, 1000px" className="shot" /></a>
+                  <a className="zoom" href="/dclmpresents/tutorial/screen.webp" target="_blank" title="Open the picture full size"><Image unoptimized src="/dclmpresents/tutorial/screen.webp" alt="The main screen of DCLM Present, with its parts numbered to match the list below" width={1920} height={1080} sizes="(max-width: 860px) 100vw, 1000px" className="shot" /></a>
                   {MAP.map(([x, y], i) => <span key={i} style={{ left: `${x}%`, top: `${y}%` }} aria-hidden="true">{i + 1}</span>)}
                 </div>
               )}
@@ -52,13 +52,13 @@ export default function Tutorial() {
               {g.tips && <ul className="tips" aria-label="Good to know">{g.tips.map((t, i) => <li key={i}>{t}</li>)}</ul>}
               {g.shots?.map((s) => (
                 <figure key={s.src}>
-                  <a className="zoom" href={`/dclmpresents/tutorial/${s.src}.webp`} target="_blank" title="Open the picture full size"><Image src={`/dclmpresents/tutorial/${s.src}.webp`} alt={s.alt} width={s.w} height={s.h} sizes="(max-width: 860px) 100vw, 1000px" className="shot" /></a>
+                  <a className="zoom" href={`/dclmpresents/tutorial/${s.src}.webp`} target="_blank" title="Open the picture full size"><Image unoptimized src={`/dclmpresents/tutorial/${s.src}.webp`} alt={s.alt} width={s.w} height={s.h} sizes="(max-width: 860px) 100vw, 1000px" className="shot" /></a>
                   {s.cap && <figcaption>{s.cap}</figcaption>}
                 </figure>
               ))}
               {g.id === 'outputs' && (
                 <figure className="tut-phone">
-                  <Image src="/dclmpresents/shots/remote.webp" alt="The phone remote, with Previous, Take and Next buttons" width={750} height={1340} sizes="260px" className="shot" />
+                  <Image unoptimized src="/dclmpresents/shots/remote.webp" alt="The phone remote, with Previous, Take and Next buttons" width={750} height={1340} sizes="260px" className="shot" />
                   <figcaption>The remote on a phone</figcaption>
                 </figure>
               )}

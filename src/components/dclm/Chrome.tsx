@@ -8,7 +8,7 @@ const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['
 export function Header() {
   return (
     <header className="top">
-      <Link href="/dclmpresents" className="brand"><Image src="/dclmpresents/logo.png" alt="" width={36} height={36} />DCLM Present</Link>
+      <Link href="/dclmpresents" className="brand"><Image unoptimized src="/dclmpresents/logo.png" alt="" width={36} height={36} />DCLM Present</Link>
       <nav aria-label="Main">
         {LINKS.map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}
         <Link href="/dclmpresents/download" className="btn btn-small">Get it free</Link>

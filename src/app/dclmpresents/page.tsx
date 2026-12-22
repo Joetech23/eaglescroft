@@ -62,8 +62,8 @@ export default function Home() {
           <h2>The preacher says it. The verse is ready.</h2>
           <p className="lead">Voice control listens to the message and finds the Bible verses for you.</p>
         </div>
-        <Image src="/dclmpresents/shots/sermon.webp" alt="The Live Sermon screen: a transcript on the left, detected verses Romans 5:1, Romans 10:17 and John 17:17 in the middle, and John 17:17 on air on the right" width={2000} height={1125} sizes="(max-width: 520px) 1px, 100vw" className="shot wide-only" />
-        <Image src="/dclmpresents/shots/sermon-phone.webp" alt="Verses found by voice: Romans 5:1, Romans 10:17 found from a quote, and John 17:17 on air" width={528} height={840} sizes="(max-width: 520px) 100vw, 1px" className="shot phone-only" />
+        <Image unoptimized src="/dclmpresents/shots/sermon.webp" alt="The Live Sermon screen: a transcript on the left, detected verses Romans 5:1, Romans 10:17 and John 17:17 in the middle, and John 17:17 on air on the right" width={2000} height={1125} sizes="(max-width: 520px) 1px, 100vw" className="shot wide-only" />
+        <Image unoptimized src="/dclmpresents/shots/sermon-phone.webp" alt="Verses found by voice: Romans 5:1, Romans 10:17 found from a quote, and John 17:17 on air" width={528} height={840} sizes="(max-width: 520px) 100vw, 1px" className="shot phone-only" />
         <dl className="voice-facts">
           <div><dt>When the verse is named</dt><dd>“John chapter seventeen and verse seventeen” brings up John 17:17.</dd></div>
           <div><dt>When it is only quoted</dt><dd>“So then faith cometh by hearing” finds Romans 10:17, with no reference spoken.</dd></div>
@@ -74,11 +74,11 @@ export default function Home() {
 
       <section className="yours">
         <figure className="yours-logo">
-          <Image src="/dclmpresents/shots/logo.webp" alt="The logo window, with controls for picture, corner, size and strength" width={1774} height={986} sizes="(max-width: 900px) 100vw, 760px" className="shot" />
+          <Image unoptimized src="/dclmpresents/shots/logo.webp" alt="The logo window, with controls for picture, corner, size and strength" width={1774} height={986} sizes="(max-width: 900px) 100vw, 760px" className="shot" />
           <figcaption><h3>Put your own logo on it</h3><p>Add, move, resize or hide the logo. Your branch or programme can have its own.</p></figcaption>
         </figure>
         <figure className="yours-phone">
-          <Image src="/dclmpresents/shots/remote.webp" alt="The phone remote, with Previous, Take and Next buttons above the song’s verses" width={750} height={1340} sizes="300px" className="shot" />
+          <Image unoptimized src="/dclmpresents/shots/remote.webp" alt="The phone remote, with Previous, Take and Next buttons above the song’s verses" width={750} height={1340} sizes="300px" className="shot" />
           <figcaption><h3>Run it from your phone</h3><p>Take, clear and move through the service from anywhere on the same Wi-Fi.</p></figcaption>
         </figure>
       </section>
