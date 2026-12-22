@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { GROUP_URL, SIZE, VERSION, https } from '@/lib/dclm/site';
+import { DOWNLOAD_URL, GROUP_URL, SIZE, VERSION, https } from '@/lib/dclm/site';
 import { createServiceClient } from '@/lib/portal/supabase';
 
 /** DCLM Present: emails the download link through Eaglescroft's Resend domain and records the request in Supabase. */
@@ -62,7 +62,7 @@ export async function POST(req: Request) {
 
   const key = process.env.RESEND_API_KEY;
   const from = process.env.DCLM_MAIL_FROM || 'DCLM Present <dclmpresent@eaglescroft.com.ng>';
-  const link = https(process.env.DCLM_DOWNLOAD_URL);
+  const link = https(process.env.DCLM_DOWNLOAD_URL || DOWNLOAD_URL);
   if (!key || !link) {
     console.error('DCLM Present download email is not set up. Fill in RESEND_API_KEY and DCLM_DOWNLOAD_URL.');
     return json(503, { error: 'Email downloads are not switched on yet. Please check back soon.' });

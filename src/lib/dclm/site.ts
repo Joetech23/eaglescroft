@@ -1,9 +1,11 @@
 /** DCLM Present, hosted by Eaglescroft at eaglescroft.com.ng/dclmpresents. */
-export const VERSION = '0.17.0';
+export const VERSION = '0.18.0';
 export const SIZE = '218 MB';
 /** Every page, asset and API path of this site starts with this. */
 export const BASE = '/dclmpresents';
 export const asset = (p: string) => `${BASE}${p}`;
+/** The installer, hosted on GitHub Releases (free, no download limit). DCLM_DOWNLOAD_URL in Vercel overrides it. */
+export const DOWNLOAD_URL = 'https://github.com/Joetech23/eaglescroft/releases/download/dclm-present-v0.17.0/DCLM-Present-Setup-0.18.0.exe';
 
 /** Only a real https link is ever shown. */
 const https = (v: string | undefined, host?: string) => {
