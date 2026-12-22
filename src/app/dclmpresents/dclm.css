@@ -58,14 +58,24 @@ html:has(.dp) { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 .dp .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 14px var(--pad); background: #fff; }
 .dp .brand { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-stretch: 112%; text-decoration: none; white-space: nowrap; }
 .dp .brand img { border-radius: 7px; }
-.dp .top nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
-.dp .top nav a:not(.btn) { text-decoration: none; font-weight: 600; padding: 10px 0; }
-.dp .top nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
+.dp .top > nav { display: flex; align-items: center; gap: clamp(14px, 2.4vw, 32px); }
+.dp .top > nav a:not(.btn) { text-decoration: none; font-weight: 600; padding: 10px 0; }
+.dp .top > nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
 .dp .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; padding: 56px var(--pad); background: var(--navy); color: #c9d5df; }
 .dp .foot > div { max-width: 40ch; }
 .dp .foot-name { color: #fff; font-weight: 800; font-stretch: 112%; font-size: 1.2rem; margin-bottom: 6px; }
 .dp .foot nav { display: flex; flex-wrap: wrap; gap: 6px 28px; align-items: start; }
 .dp .foot nav a { padding: 10px 0; }
+
+/* The menu on phones and tablets */
+.dp .menu { display: none; }
+.dp .menu-btn { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -9px; border-radius: 8px; }
+.dp .menu-btn:hover, .dp .menu-btn[aria-expanded='true'] { background: var(--mist); }
+.dp .menu-list[hidden] { display: none; }
+.dp .menu-list { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); overflow: auto; padding: 6px var(--pad) 18px; background: #fff; border-top: 1px solid #dbe3ea; box-shadow: 0 18px 30px rgb(3 14 23 / 0.22); }
+.dp .menu-list a { display: flex; align-items: center; min-height: 52px; font-weight: 700; font-size: 1.1rem; text-decoration: none; border-bottom: 1px solid #e4eaef; }
+.dp .menu-list a:last-child { border-bottom: 0; }
+.dp .menu-list a[aria-current], .dp .menu-list a:hover { color: var(--red); }
 
 /* Hero and switcher */
 .dp .hero { background: var(--red); color: #fff; padding: clamp(32px, 3.6vw, 56px) var(--pad) clamp(48px, 6vw, 88px); }
@@ -206,9 +216,79 @@ html:has(.dp) { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 .dp .dl-help { padding: var(--gap-section) var(--pad); }
 .dp .dl-help ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px clamp(32px, 5vw, 80px); margin-bottom: 0; }
 
+/* Tutorial */
+.dp .tut-hero { background: var(--red); color: #fff; padding: clamp(32px, 3.6vw, 56px) var(--pad) clamp(40px, 5vw, 72px); }
+.dp .lesson { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(270px, 1fr); margin-top: clamp(26px, 3vw, 44px); background: var(--navy); border-radius: 14px; overflow: hidden; }
+.dp .lesson video { width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy); }
+.dp .lesson ol { display: flex; flex-direction: column; justify-content: space-between; padding: 8px; }
+.dp .lesson button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 36px; padding: 4px 12px; border-radius: 6px; text-align: left; font-size: 0.98rem; line-height: 1.25; color: #dbe5ec; }
+.dp .lesson button:hover { background: var(--navy-2); }
+.dp .lesson .t { flex: none; width: 2.5rem; color: #9fb1bf; font-variant-numeric: tabular-nums; }
+.dp .lesson [aria-current] { background: #4a0713; color: #fff; font-weight: 700; }
+.dp .lesson [aria-current] .t { color: #fff; }
+.dp .lesson em { margin-left: auto; padding: 2px 8px; border-radius: 4px; background: #c30a22; font-size: 0.8rem; font-style: normal; font-weight: 700; }
+.dp .tut { display: grid; grid-template-columns: 250px minmax(0, 1000px); gap: clamp(40px, 6vw, 104px); padding: clamp(48px, 6vw, 88px) var(--pad); }
+.dp .tut-nav { position: sticky; top: 24px; align-self: start; max-height: calc(100vh - 48px); overflow: auto; }
+.dp .tut-nav p { font-weight: 800; margin-bottom: 8px; }
+.dp .tut-nav a, .dp .tut-menu a { display: block; padding: 6px 0; color: var(--ink-2); text-decoration: none; line-height: 1.3; }
+.dp .tut-nav a:hover, .dp .tut-menu a:hover { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+.dp .tut-menu, .dp .lesson-help { display: none; }
+.dp .lesson-back { margin-top: 18px; white-space: normal; }
+.dp .tut-body { display: grid; gap: clamp(64px, 8vw, 112px); }
+.dp .tut-body > section { scroll-margin-top: 24px; min-width: 0; }
+.dp .tut-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; }
+.dp .tut-head h2 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.dp .watch { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; border-radius: 8px; background: var(--mist); color: var(--red); font-weight: 700; white-space: nowrap; }
+.dp .watch:hover { background: var(--red); color: #fff; }
+.dp .watch .t { font-weight: 500; font-variant-numeric: tabular-nums; }
+.dp .tut-intro { margin-top: 12px; font-size: 1.15rem; color: var(--ink-2); max-width: 62ch; }
+.dp .steps { counter-reset: n; display: grid; gap: 16px; margin-top: 28px; }
+.dp .steps li { counter-increment: n; position: relative; padding-left: 48px; max-width: 70ch; }
+.dp .steps li::before { content: counter(n); position: absolute; left: 0; top: -1px; width: 30px; height: 30px; border-radius: 50%; background: var(--red); color: #fff; font-weight: 800; line-height: 30px; text-align: center; }
+.dp .tips { display: grid; gap: 10px; margin-top: 28px; padding: 20px 24px; border-radius: 10px; background: #fff3dc; }
+.dp .tips li { max-width: 72ch; }
+.dp .tut-body figure { margin-top: 28px; }
+.dp .tut-body figcaption { margin-top: 10px; color: var(--ink-2); }
+.dp .zoom { display: block; cursor: zoom-in; }
+.dp .zoom .shot { background: var(--navy); }
+.dp .tut-phone .shot { width: 260px; border: 8px solid var(--navy); border-radius: 26px; }
+.dp .map { position: relative; margin-top: 28px; }
+.dp .map span { pointer-events: none; position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; background: var(--gold); color: var(--ink); font-weight: 800; font-size: 1.15rem; line-height: 40px; text-align: center; box-shadow: 0 0 0 4px var(--navy); }
+.dp kbd, .dp .tut code { padding: 2px 8px; border-radius: 5px; background: var(--mist); font: 600 0.92em/1.4 var(--body); overflow-wrap: anywhere; }
+.dp .tips kbd, .dp .tips code { background: #fff; }
+.dp .keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px clamp(32px, 4vw, 64px); margin-top: 28px; }
+.dp .keys > div:first-child { grid-row: span 2; }
+.dp .keys dl { margin-top: 12px; }
+.dp .keys dl div { display: grid; grid-template-columns: 9.2rem 1fr; gap: 12px; padding: 7px 0; }
+.dp .faq { margin-top: 20px; }
+.dp .faq details { border-bottom: 1px solid #cfd9e1; }
+.dp .faq summary, .dp .tut-menu summary { min-height: 52px; padding: 14px 0; font-weight: 700; cursor: pointer; }
+.dp .faq p { padding: 0 0 20px; max-width: 70ch; color: var(--ink-2); }
+
 @media (max-width: 860px) {
-  .dp .top nav a:not(.btn) { display: none; }
-  .dp .top nav a[href='/dclmpresents/retreat'] { display: inline; }
+  .dp .top { position: sticky; top: 0; z-index: 12; gap: 10px; padding-block: 8px; box-shadow: 0 1px 0 #dbe3ea; }
+  .dp .top > nav { margin-left: auto; }
+  .dp .top > nav a:not(.btn) { display: none; }
+  .dp .menu { display: block; }
+  .dp:has(.rt) .top { position: relative; } /* the retreat page keeps its own Adult and Campus bar at the top */
+  html:has(.dp) { scroll-padding-top: 76px; }
+  .dp .lesson, .dp .tut, .dp .keys { grid-template-columns: minmax(0, 1fr); }
+  .dp .lesson ol { flex-direction: row; justify-content: flex-start; gap: 8px; padding: 12px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: 12px; overscroll-behavior-x: contain; }
+  .dp .lesson li { flex: none; width: 190px; scroll-snap-align: start; }
+  .dp .lesson button { flex-wrap: wrap; align-content: center; gap: 2px 8px; height: 100%; min-height: 68px; padding: 10px 14px; background: var(--navy-2); }
+  .dp .lesson button > span:nth-child(2) { order: 3; flex: 1 0 100%; }
+  .dp .tut { gap: 40px; padding-top: 0; }
+  .dp .tut-nav { display: none; }
+  .dp .tut-menu { display: block; position: sticky; top: 60px; z-index: 8; margin-inline: calc(var(--pad) * -1); background: var(--mist); box-shadow: 0 1px 0 #cfd9e1; }
+  .dp .tut-menu summary { display: flex; align-items: center; min-height: 48px; padding: 8px var(--pad); list-style: none; }
+  .dp .tut-menu summary::-webkit-details-marker { display: none; }
+  .dp .tut-menu summary::after { content: ''; flex: none; width: 9px; height: 9px; margin: -4px 4px 0 auto; border: solid currentColor; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+  .dp .tut-menu[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
+  .dp .tut-menu ol { position: absolute; left: 0; right: 0; top: 100%; max-height: calc(100vh - 150px); max-height: calc(100dvh - 150px); overflow: auto; overscroll-behavior: contain; padding: 4px var(--pad) 16px; background: var(--mist); box-shadow: 0 18px 30px rgb(3 14 23 / 0.22); }
+  .dp .tut-menu a { display: flex; align-items: center; min-height: 46px; padding: 6px 0; border-bottom: 1px solid #d3dde5; }
+  .dp .tut-menu li:last-child a { border-bottom: 0; }
+  .dp .tut-menu [aria-current] { color: var(--red); font-weight: 700; }
+  .dp .tut-body > section { scroll-margin-top: 52px; }
   .dp .hero-text, .dp .duo-text, .dp .service li, .dp .voice-text, .dp .voice-facts, .dp .yours, .dp .rt-hero-text, .dp .rt-how, .dp .dl-top, .dp .dl-help ol { grid-template-columns: minmax(0, 1fr); }
   .dp .duo-text h2 { grid-row: auto; }
   .dp .switcher { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: none; }
@@ -224,7 +304,21 @@ html:has(.dp) { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   .dp .rt-screens li, .dp .rt-screens li.wide, .dp .rt-screens li.wide + li:not(.wide) { grid-column: span 3; }
 }
 @media (max-width: 520px) {
-  .dp .top nav a[href='/dclmpresents/retreat'] { display: none; }
+  .dp .brand { gap: 8px; font-size: 0.98rem; }
+  .dp .brand img { width: 32px; height: 32px; }
+  .dp .top .btn { padding-inline: 14px; font-size: 0.95rem; }
+  .dp .lesson { margin-inline: calc(var(--pad) * -1); border-radius: 0; }
+  .dp .lesson-help { display: block; margin-top: 14px; font-size: 0.95rem; }
+  .dp .lesson-back { width: 100%; }
+  .dp .tut-body { gap: 56px; }
+  .dp .tut-head .watch { width: 100%; justify-content: center; }
+  .dp .steps li { padding-left: 42px; }
+  .dp .keys { grid-template-columns: minmax(0, 1fr); }
+  .dp .keys dl div { grid-template-columns: 8.4rem 1fr; }
+  .dp .zoom { position: relative; }
+  .dp .zoom::after { content: 'Tap to enlarge'; position: absolute; right: 8px; bottom: 8px; padding: 4px 9px; border-radius: 5px; background: rgb(3 14 23 / 0.86); color: #fff; font-size: 0.8rem; font-weight: 600; line-height: 1.3; }
+  .dp .map span { width: 26px; height: 26px; margin: -13px 0 0 -13px; font-size: 0.85rem; line-height: 26px; box-shadow: 0 0 0 2px var(--navy); }
+  .dp .tips { padding: 16px 18px; }
   .dp .voice .wide-only { display: none; }
   .dp .voice .phone-only { display: block; }
   .dp .duo { grid-template-columns: minmax(0, 1fr); }
@@ -234,6 +328,14 @@ html:has(.dp) { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
   .dp .days b { display: block; }
   .dp .rt-screens li, .dp .rt-screens li.wide, .dp .rt-screens li.wide + li:not(.wide) { grid-column: 1 / -1; }
   .dp .cta-row .btn { flex: 1 1 100%; }
+}
+@media (max-width: 350px) {
+  .dp .top > nav { display: none; }
+}
+@media (max-width: 860px) and (max-height: 480px) {
+  .dp .top { position: relative; }
+  .dp .tut-menu { top: 0; }
+  .dp .menu-list, .dp .tut-menu ol { max-height: 70vh; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.dp) { scroll-behavior: auto; }

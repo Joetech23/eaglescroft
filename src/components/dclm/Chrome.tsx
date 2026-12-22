@@ -1,18 +1,19 @@
 import Image from 'next/image';
 import Link from 'next/link';
-
 import { GROUP_URL } from '@/lib/dclm/site';
+import { Menu } from './Menu';
+
+const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#voice', 'Voice'], ['/dclmpresents/retreat', 'December Retreat'], ['/dclmpresents/tutorial', 'Tutorial']];
 
 export function Header() {
   return (
     <header className="top">
-      <Link href="/dclmpresents" className="brand"><Image src="/dclmpresents/icon.png" alt="" width={36} height={36} />DCLM Present</Link>
+      <Link href="/dclmpresents" className="brand"><Image src="/dclmpresents/logo.png" alt="" width={36} height={36} />DCLM Present</Link>
       <nav aria-label="Main">
-        <Link href="/dclmpresents#service">What it does</Link>
-        <Link href="/dclmpresents#voice">Voice</Link>
-        <Link href="/dclmpresents/retreat">December Retreat</Link>
+        {LINKS.map(([href, name]) => <Link key={href} href={href}>{name}</Link>)}
         <Link href="/dclmpresents/download" className="btn btn-small">Get it free</Link>
       </nav>
+      <Menu links={[['/dclmpresents', 'Home'], ...LINKS, ['/dclmpresents/download', 'Get it free']]} group={GROUP_URL} />
     </header>
   );
 }
@@ -27,6 +28,7 @@ export function Footer() {
       <nav aria-label="Footer">
         <Link href="/dclmpresents">The app</Link>
         <Link href="/dclmpresents/retreat">December Retreat</Link>
+        <Link href="/dclmpresents/tutorial">Tutorial</Link>
         <Link href="/dclmpresents/download">Download</Link>
         {GROUP_URL && <a href={GROUP_URL} target="_blank" rel="noopener noreferrer">WhatsApp group</a>}
       </nav>

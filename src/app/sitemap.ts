@@ -9,7 +9,7 @@ import { products } from '@/lib/products'
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url
 
-  const staticRoutes = ['', '/about', '/services', '/pricing', '/products', '/portfolio', '/blog', '/contact', '/dclmpresents', '/dclmpresents/retreat', '/dclmpresents/download'].map((r) => ({
+  const staticRoutes = ['', '/about', '/services', '/pricing', '/products', '/portfolio', '/blog', '/contact', '/dclmpresents', '/dclmpresents/retreat', '/dclmpresents/download', '/dclmpresents/tutorial'].map((r) => ({
     url: `${base}${r}`,
     lastModified: new Date(),
     changeFrequency: 'weekly' as const,

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { GetForm } from '@/components/dclm/GetForm';
 import { latestRelease } from '@/lib/dclm/release';
 import { GROUP_URL, WHATSAPP_URL } from '@/lib/dclm/site';
@@ -30,7 +31,7 @@ export default async function Download() {
         <ol>
           <li><h3>Open the file</h3><p>Double-click the file you downloaded.</p></li>
           <li><h3>If Windows shows a blue warning</h3><p>Windows warns about new apps it has not seen often. If your file came from the link we sent you, press “More info”, then “Run anyway”.</p></li>
-          <li><h3>Take the short tour</h3><p>The app shows you around the first time it opens.</p></li>
+          <li><h3>Learn how to use it</h3><p>The app shows you around the first time it opens. Then watch the <Link href="/dclmpresents/tutorial">10-minute tutorial</Link>.</p></li>
           <li><h3>Test before the service</h3><p>Try it with your own projector or vMix a day before you use it live.</p></li>
         </ol>
       </section>
