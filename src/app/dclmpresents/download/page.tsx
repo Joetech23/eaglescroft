@@ -1,0 +1,34 @@
+import type { Metadata } from 'next';
+import { GetForm } from '@/components/dclm/GetForm';
+import { GROUP_URL, SIZE, VERSION, WHATSAPP_URL } from '@/lib/dclm/site';
+
+export const metadata: Metadata = { title: 'Get it free', description: 'Get the free download link for DCLM Present by email or WhatsApp.' };
+
+export default function Download() {
+  return (
+    <div className="dl">
+      <section className="dl-top">
+        <div>
+          <h1>Get DCLM Present, free</h1>
+          <p>We will send you the download link. Open it on the Windows computer you use for the service.</p>
+          <dl>
+            <div><dt>Version</dt><dd>{VERSION}</dd></div>
+            <div><dt>Download</dt><dd>{SIZE}</dd></div>
+            <div><dt>Works on</dt><dd>Windows 10 and 11, 64-bit</dd></div>
+            <div><dt>Price</dt><dd>Free</dd></div>
+          </dl>
+        </div>
+        <GetForm whatsapp={WHATSAPP_URL} group={GROUP_URL} />
+      </section>
+      <section className="dl-help">
+        <h2>Installing it</h2>
+        <ol>
+          <li><h3>Open the file</h3><p>Double-click the file you downloaded.</p></li>
+          <li><h3>If Windows shows a blue warning</h3><p>Windows warns about new apps it has not seen often. If your file came from the link we sent you, press “More info”, then “Run anyway”.</p></li>
+          <li><h3>Take the short tour</h3><p>The app shows you around the first time it opens.</p></li>
+          <li><h3>Test before the service</h3><p>Try it with your own projector or vMix a day before you use it live.</p></li>
+        </ol>
+      </section>
+    </div>
+  );
+}
