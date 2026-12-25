@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Hero from '@/components/sections/Hero'
 import MotionReel from '@/components/sections/MotionReel'
 import TrustLayer from '@/components/sections/TrustLayer'
+import DclmMilestone from '@/components/sections/DclmMilestone'
 import WhoWeAre from '@/components/sections/WhoWeAre'
 import ServicesHover from '@/components/sections/ServicesHover'
 import ScrollShowcase from '@/components/sections/ScrollShowcase'
@@ -53,6 +54,8 @@ export default function HomePage() {
       {/* 1. Hook */}
       <Hero />
       <TrustLayer />
+      {/* Thank-you notice: DCLM Present milestone */}
+      <DclmMilestone />
       {/* 2. What we ship — motion, SEO, social, CRM, AI */}
       <MotionReel />
       {/* 3. Trust: who we are + what we do */}
