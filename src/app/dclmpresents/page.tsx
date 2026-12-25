@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Clip } from '@/components/dclm/Clip';
 import { Switcher } from '@/components/dclm/Switcher';
+import { Contact, ThankYou } from '@/components/dclm/Milestone';
 
 const SERVICE = [
   { clip: 'sample-adult-countdown', when: 'Before the service', what: 'Fill the wait', text: 'Standby screens, the day’s programme and a countdown to the exact start time. They play until you take something else.' },
@@ -34,6 +35,8 @@ export default function Home() {
         <p className="try">Try it. Pick a screen below, then press Take.</p>
         <Switcher />
       </section>
+
+      <ThankYou />
 
       <section className="duo" aria-labelledby="duo-h">
         <div className="duo-adult"><Clip name="sample-adult-topic" label="A topic screen in the Adult retreat design" /></div>
@@ -93,6 +96,8 @@ export default function Home() {
         <p>The app, voice control and every retreat screen. More templates and updates are coming, and you will get those free too.</p>
         <p className="cta-row"><Link href="/dclmpresents/download" className="btn btn-light">Get it free</Link><Link href="/dclmpresents/tutorial" className="btn btn-line">Watch the tutorial</Link></p>
       </section>
+
+      <Contact />
     </>
   );
 }

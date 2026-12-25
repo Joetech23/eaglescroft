@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { GROUP_URL } from '@/lib/dclm/site';
+import { CONTACT_EMAIL, GROUP_URL } from '@/lib/dclm/site';
 import { Menu } from './Menu';
 
-const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#voice', 'Voice'], ['/dclmpresents/retreat', 'December Retreat'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/feedback', 'Feedback']];
+const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#voice', 'Voice'], ['/dclmpresents/retreat', 'December Retreat'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']];
 
 export function Header() {
   return (
@@ -31,6 +31,8 @@ export function Footer() {
         <Link href="/dclmpresents/tutorial">Tutorial</Link>
         <Link href="/dclmpresents/download">Download</Link>
         <Link href="/dclmpresents/feedback">Feedback</Link>
+        <Link href="/dclmpresents#contact">Contact</Link>
+        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
         {GROUP_URL && <a href={GROUP_URL} target="_blank" rel="noopener noreferrer">WhatsApp group</a>}
       </nav>
     </footer>
