@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Footer, Header } from '@/components/dclm/Chrome';
+import { MilestonePopup } from '@/components/dclm/MilestonePopup';
+import { GROUP_URL } from '@/lib/dclm/site';
 import './dclm.css';
 
 /**
@@ -30,6 +32,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
+      <MilestonePopup group={GROUP_URL} />
     </div>
   );
 }
