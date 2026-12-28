@@ -39,8 +39,8 @@ export type PricingCategory = {
   retainer?: Retainer
 }
 
-/** Default currency for published prices. The website packages are quoted in USD. */
-export const CURRENCY = 'NGN' as Currency
+/** Currency every published price is quoted in. */
+export const CURRENCY = 'USD' as Currency
 
 export const pricingCategories: PricingCategory[] = [
   /* ------------------------------- WEBSITES ------------------------------- */
@@ -56,7 +56,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Basic Website',
         level: 'basic',
-        price: { currency: 'USD', min: 180 },
+        price: { currency: CURRENCY, min: 180 },
         billing: 'one-time',
         tagline: 'Get online properly, fast.',
         features: [
@@ -71,7 +71,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Business Website',
         level: 'business',
-        price: { currency: 'USD', min: 250 },
+        price: { currency: CURRENCY, min: 250 },
         billing: 'one-time',
         tagline: 'The serious growth website.',
         popular: true,
@@ -89,7 +89,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Premium / Custom Website',
         level: 'premium',
-        price: { currency: 'USD', min: 320, open: true },
+        price: { currency: CURRENCY, min: 320, open: true },
         billing: 'one-time · scoped to features',
         tagline: 'Priced on your features and business customisation.',
         features: [
@@ -105,7 +105,7 @@ export const pricingCategories: PricingCategory[] = [
     ],
     retainer: {
       label: 'Website Maintenance',
-      price: { currency: CURRENCY, min: 60_000, max: 100_000 },
+      price: { currency: CURRENCY, min: 45, max: 70 },
       note: 'per month · hosting, security, updates & fixes',
     },
   },
@@ -123,7 +123,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Basic CRM Setup',
         level: 'basic',
-        price: { currency: CURRENCY, min: 299_000 },
+        price: { currency: CURRENCY, min: 215 },
         billing: 'one-time',
         tagline: 'Stop losing leads in your inbox.',
         features: [
@@ -137,7 +137,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Business CRM System',
         level: 'business',
-        price: { currency: CURRENCY, min: 599_000 },
+        price: { currency: CURRENCY, min: 430 },
         billing: 'one-time',
         tagline: 'Your whole sales process, in one place.',
         popular: true,
@@ -154,7 +154,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Advanced / Custom CRM',
         level: 'premium',
-        price: { currency: CURRENCY, min: 1_500_000, max: 2_500_000, open: true },
+        price: { currency: CURRENCY, min: 1_050, max: 1_800, open: true },
         billing: 'one-time',
         tagline: 'SaaS-level CRM, built around your business.',
         features: [
@@ -169,7 +169,7 @@ export const pricingCategories: PricingCategory[] = [
     ],
     retainer: {
       label: 'CRM Maintenance',
-      price: { currency: CURRENCY, min: 100_000, max: 200_000 },
+      price: { currency: CURRENCY, min: 70, max: 145 },
       note: 'per month · support, improvements & monitoring',
     },
   },
@@ -187,7 +187,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Basic Automation',
         level: 'basic',
-        price: { currency: CURRENCY, min: 299_000 },
+        price: { currency: CURRENCY, min: 215 },
         billing: 'setup',
         tagline: 'Never miss a follow-up again.',
         features: [
@@ -200,7 +200,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Business Automation System',
         level: 'business',
-        price: { currency: CURRENCY, min: 450_000 },
+        price: { currency: CURRENCY, min: 320 },
         billing: 'setup',
         tagline: 'A full funnel that runs itself.',
         popular: true,
@@ -216,7 +216,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Advanced Business Automation',
         level: 'premium',
-        price: { currency: CURRENCY, min: 1_299_000, max: 3_000_000 },
+        price: { currency: CURRENCY, min: 930, max: 2_150 },
         billing: 'setup',
         tagline: 'Automate the whole operation.',
         features: [
@@ -231,7 +231,7 @@ export const pricingCategories: PricingCategory[] = [
     ],
     retainer: {
       label: 'Automation Support',
-      price: { currency: CURRENCY, min: 250_000 },
+      price: { currency: CURRENCY, min: 180 },
       note: 'per month · monitoring, tuning & new workflows',
     },
   },
@@ -249,7 +249,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Social Media Videos',
         level: 'basic',
-        price: { currency: CURRENCY, min: 35_000 },
+        price: { currency: CURRENCY, min: 25 },
         billing: 'per video',
         tagline: 'Short-form content that performs.',
         features: [
@@ -262,7 +262,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Business Promo Videos',
         level: 'business',
-        price: { currency: CURRENCY, min: 99_000 },
+        price: { currency: CURRENCY, min: 70 },
         billing: 'per video',
         tagline: 'Tell your brand story properly.',
         popular: true,
@@ -277,7 +277,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Premium Video Production',
         level: 'premium',
-        price: { currency: CURRENCY, min: 250_000, max: 499_000 },
+        price: { currency: CURRENCY, min: 180, max: 355 },
         billing: 'per video',
         tagline: 'A commercial worth running.',
         features: [
@@ -292,7 +292,7 @@ export const pricingCategories: PricingCategory[] = [
     ],
     retainer: {
       label: 'Monthly Content Package',
-      price: { currency: CURRENCY, min: 250_000, max: 600_000 },
+      price: { currency: CURRENCY, min: 180, max: 430 },
       note: 'per month · 4–20 videos depending on plan',
     },
   },
@@ -304,10 +304,10 @@ export function getPricingCategory(slug: string) {
 
 const SYMBOL: Record<Currency, string> = { USD: '$', NGN: '₦' }
 
-/** Plain-English name of the published currencies, for copy and metadata. */
-export const currencyName = 'US dollars and Naira'
+/** Plain-English name of the published currency, for copy and metadata. */
+export const currencyName = 'US dollars'
 
-/** 180000 → "₦180,000"; compact → "₦180k" / "$1.5m". */
+/** 1500 → "$1,500"; compact → "$1.5k" / "$1.5m". */
 export function formatAmount(amount: number, currency: Currency = CURRENCY, compact = false) {
   const sym = SYMBOL[currency]
   if (!compact) return `${sym}${amount.toLocaleString('en-US')}`
@@ -331,7 +331,7 @@ export function startingPrice(slug: string, compact = false) {
 
 /** Footer note under the pricing tables. */
 export const currencyNote =
-  'Prices in US dollars ($) or Naira (₦) as shown · Final quote confirmed after a free consultation · International clients billed in USD/GBP equivalent'
+  'All prices in US dollars · Final quote confirmed after a free consultation · Local-currency invoicing available on request'
 
 /** schema.org Offer fields — numeric price for fixed tiers, min/max for ranges. */
 export function offerPriceJsonLd(price: Price, billing: string) {
