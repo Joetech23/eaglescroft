@@ -39,7 +39,7 @@ export type PricingCategory = {
   retainer?: Retainer
 }
 
-/** Currency every published price is quoted in. */
+/** Default currency for published prices. The website packages are quoted in USD. */
 export const CURRENCY = 'NGN' as Currency
 
 export const pricingCategories: PricingCategory[] = [
@@ -56,7 +56,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Basic Website',
         level: 'basic',
-        price: { currency: CURRENCY, min: 180_000 },
+        price: { currency: 'USD', min: 180 },
         billing: 'one-time',
         tagline: 'Get online properly, fast.',
         features: [
@@ -71,7 +71,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Business Website',
         level: 'business',
-        price: { currency: CURRENCY, min: 280_000 },
+        price: { currency: 'USD', min: 250 },
         billing: 'one-time',
         tagline: 'The serious growth website.',
         popular: true,
@@ -89,7 +89,7 @@ export const pricingCategories: PricingCategory[] = [
       {
         name: 'Premium / Custom Website',
         level: 'premium',
-        price: { currency: CURRENCY, min: 350_000, open: true },
+        price: { currency: 'USD', min: 320, open: true },
         billing: 'one-time · scoped to features',
         tagline: 'Priced on your features and business customisation.',
         features: [
@@ -304,8 +304,8 @@ export function getPricingCategory(slug: string) {
 
 const SYMBOL: Record<Currency, string> = { USD: '$', NGN: '₦' }
 
-/** Plain-English name of the published currency, for copy and metadata. */
-export const currencyName = CURRENCY === 'USD' ? 'US dollars' : 'Naira'
+/** Plain-English name of the published currencies, for copy and metadata. */
+export const currencyName = 'US dollars and Naira'
 
 /** 180000 → "₦180,000"; compact → "₦180k" / "$1.5m". */
 export function formatAmount(amount: number, currency: Currency = CURRENCY, compact = false) {
@@ -323,17 +323,15 @@ export function formatPrice(price: Price) {
   return price.open ? `${range}+` : range
 }
 
-/** Entry price of a category, e.g. startingPrice('websites') → "₦180,000". */
+/** Entry price of a category, e.g. startingPrice('websites') → "$180". */
 export function startingPrice(slug: string, compact = false) {
   const tier = getPricingCategory(slug)?.tiers[0]
   return tier ? formatAmount(tier.price.min, tier.price.currency, compact) : ''
 }
 
-/** Footer note under the pricing tables, worded for the published currency. */
+/** Footer note under the pricing tables. */
 export const currencyNote =
-  CURRENCY === 'USD'
-    ? 'All prices in US dollars · Final quote confirmed after a free consultation · Local-currency invoicing available on request'
-    : 'All prices in Naira · Final quote confirmed after a free consultation · International clients billed in USD/GBP equivalent'
+  'Prices in US dollars ($) or Naira (₦) as shown · Final quote confirmed after a free consultation · International clients billed in USD/GBP equivalent'
 
 /** schema.org Offer fields — numeric price for fixed tiers, min/max for ranges. */
 export function offerPriceJsonLd(price: Price, billing: string) {
