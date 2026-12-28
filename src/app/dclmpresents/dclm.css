@@ -379,9 +379,9 @@ html:has(.dp) { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 .dp .thanks-text > p:not(.thanks-tag):not(.cta-row) { margin-top: 18px; font-size: 1.15rem; max-width: 52ch; color: #dbe5ec; }
 .dp .thanks .cta-row { margin-top: 28px; }
 .dp .thanks-stats { display: grid; gap: 12px; }
-.dp .thanks-stats > div, .dp .pop-stats > div { padding: 16px 20px; border-radius: 10px; background: var(--navy-2); }
-.dp .thanks-stats .v, .dp .pop-stats .v { font-family: var(--display); font-stretch: 122%; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; color: #fff; }
-.dp .thanks-stats dd:not(.v), .dp .pop-stats dd:not(.v) { color: #b9c7d3; font-size: 0.95rem; }
+.dp .thanks-stats > div { padding: 16px 20px; border-radius: 10px; background: var(--navy-2); }
+.dp .thanks-stats .v { font-family: var(--display); font-stretch: 122%; font-weight: 800; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.1; color: #fff; }
+.dp .thanks-stats dd:not(.v) { color: #b9c7d3; font-size: 0.95rem; }
 .dp .contact { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 28px clamp(32px, 5vw, 80px); align-items: start; padding: var(--gap-section) var(--pad); background: var(--mist); }
 .dp .contact .lead { margin-top: 16px; font-size: 1.15rem; max-width: 44ch; color: var(--ink-2); }
 .dp .contact ul { display: grid; gap: 12px; }
@@ -398,10 +398,9 @@ html:has(.dp) { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 .dp .pop-card > p:not(.pop-tag):not(.pop-cta) { margin-top: 12px; color: #e6d9dc; font-size: 1rem; }
 .dp .pop-x { position: absolute; top: 14px; right: 14px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.12); color: #fff; }
 .dp .pop-x:hover { background: rgb(255 255 255 / 0.22); }
-.dp .pop-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; }
-.dp .pop-stats > div { padding: 10px 12px; background: rgb(255 255 255 / 0.08); }
-.dp .pop-stats .v { font-size: 1.3rem; }
-.dp .pop-stats dd:not(.v) { font-size: 0.8rem; line-height: 1.3; color: #e0d0d4; }
+.dp .pop-steps { display: grid; gap: 8px; margin: 18px 0 0; padding: 0; list-style: none; }
+.dp .pop-steps li { padding: 12px 14px; border-radius: 10px; background: rgb(255 255 255 / 0.08); font-size: 0.95rem; line-height: 1.45; color: #eadfe2; }
+.dp .pop-steps strong { display: block; color: #fff; font-size: 1.02rem; }
 .dp .pop-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 22px; }
 .dp .pop-cta .btn { white-space: normal; text-align: center; padding: 10px 14px; }
 .dp .pop-skip { display: block; margin: 14px auto 0; padding: 8px; font-size: 0.9rem; color: #d7c5ca; text-decoration: underline; text-underline-offset: 4px; }
