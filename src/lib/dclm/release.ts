@@ -1,12 +1,12 @@
 import { DOWNLOAD_URL, SIZE, VERSION } from './site';
 
 /** The newest DCLM Present installer, as the site shows and emails it. */
-export interface Release { version: string; size: string; url: string; published: string | null }
+export interface Release { version: string; size: string; url: string; published: string | null; /** SHA-256 of the installer, from GitHub. */ sha256?: string }
 
 export const RELEASES_REPO = 'Joetech23/eaglescroft';
 const FALLBACK: Release = { version: VERSION, size: SIZE, url: DOWNLOAD_URL, published: null };
 
-interface GhAsset { name: string; size: number; state: string; browser_download_url: string }
+interface GhAsset { name: string; size: number; state: string; browser_download_url: string; digest?: string | null }
 interface GhRelease { tag_name: string; draft: boolean; prerelease: boolean; published_at: string | null; assets?: GhAsset[] }
 
 /**
@@ -37,6 +37,7 @@ export async function latestRelease(): Promise<Release> {
       size: `${Math.round(found.a.size / 1_000_000)} MB`,
       url: found.a.browser_download_url,
       published: found.rel.published_at,
+      sha256: /^sha256:([0-9a-f]{64})$/.exec(found.a.digest ?? '')?.[1],
     };
   } catch (e) {
     console.error('DCLM Present: could not read GitHub releases, using the built-in link.', (e as Error).message);

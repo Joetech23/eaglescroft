@@ -16,7 +16,7 @@ export default async function Feedback() {
         <h1>Tell us how it went</h1>
         <p>Your message helps us make DCLM Present better for every media unit. Good news, problems and ideas are all welcome.</p>
         <ul>
-          <li><b>Is something not working?</b> The answer may already be in <Link href="/dclmpresents/tutorial#problems">When something goes wrong</Link>.</li>
+          <li><b>Is something not working?</b> The answer may already be in <Link href="/dclmpresents/questions">Questions and answers</Link>.</li>
           <li><b>Not sure how to do something?</b> Look in the <Link href="/dclmpresents/tutorial">tutorial</Link>.</li>
         </ul>
       </div>

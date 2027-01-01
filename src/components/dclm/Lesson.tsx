@@ -38,7 +38,7 @@ export function Lesson({ parts }: { parts: Part[] }) {
     <div className="lesson" id="video">
       <video
         ref={video} controls playsInline preload="none" poster="/dclmpresents/tutorial/poster.webp" width={1920} height={1080} tabIndex={-1}
-        aria-label="DCLM Present tutorial, 10 and a half minutes, with captions"
+        aria-label="DCLM Present tutorial, 8 and a half minutes, with captions"
         onTimeUpdate={(e) => { const t = e.currentTarget.currentTime; setNow(parts.findLastIndex((p) => t >= p.at)); }}
       >
         <source src="/dclmpresents/tutorial/tutorial-720.mp4" type="video/mp4" />

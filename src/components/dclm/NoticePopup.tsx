@@ -1,23 +1,29 @@
 'use client';
 import Image from 'next/image';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { NOTICE } from '@/lib/dclm/notice';
 
 const KEY = `dp-announcement:${NOTICE.id}`;
 
+/** Never over the help or the legal pages: who opens those needs the answer at once. */
+const PAGES = ['/dclmpresents', '/dclmpresents/tutorial'];
+
 /** The DCLM Present notice, shown once per browser until the visitor closes it. */
-export function NoticePopup({ group }: { group: string }) {
+export function NoticePopup() {
   const [open, setOpen] = useState(false);
   const closeBtn = useRef<HTMLButtonElement>(null);
+  const here = PAGES.includes(usePathname() ?? '');
 
   useEffect(() => {
+    if (!here) return;
     let seen: string | null = null;
     try { seen = localStorage.getItem(KEY); } catch {}
     if (seen) return;
     const t = setTimeout(() => setOpen(true), 1200);
     return () => clearTimeout(t);
-  }, []);
+  }, [here]);
 
   const close = useCallback(() => {
     setOpen(false);
@@ -32,7 +38,7 @@ export function NoticePopup({ group }: { group: string }) {
     return () => removeEventListener('keydown', key);
   }, [open, close]);
 
-  if (!open) return null;
+  if (!open || !here) return null;
   return (
     <div className="pop">
       <button type="button" className="pop-back" tabIndex={-1} aria-label="Close announcement" onClick={close} />
@@ -47,8 +53,8 @@ export function NoticePopup({ group }: { group: string }) {
           {NOTICE.steps.map(([t, d]) => <li key={t}><strong>{t}</strong>{d}</li>)}
         </ul>
         <p className="pop-cta">
-          <Link href="/dclmpresents/feedback" className="btn btn-light" onClick={close}>Send feedback</Link>
-          <a href={group} target="_blank" rel="noopener noreferrer" className="btn btn-wa" onClick={close}>Join the WhatsApp community</a>
+          <Link href="/dclmpresents/#new" className="btn btn-light" onClick={close}>See what is new</Link>
+          <Link href="/dclmpresents/questions" className="btn btn-line" onClick={close}>Questions and answers</Link>
         </p>
         <button type="button" className="pop-skip" onClick={close}>Continue to the page</button>
       </div>

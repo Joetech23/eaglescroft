@@ -3,7 +3,6 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Footer, Header } from '@/components/dclm/Chrome';
 import { NoticePopup } from '@/components/dclm/NoticePopup';
-import { GROUP_URL } from '@/lib/dclm/site';
 import './dclm.css';
 
 /**
@@ -13,13 +12,13 @@ import './dclm.css';
 const archivo = localFont({ src: './fonts/Archivo.woff2', variable: '--archivo', weight: '100 900', declarations: [{ prop: 'font-stretch', value: '62% 125%' }], display: 'swap' });
 const montserrat = localFont({ src: './fonts/Montserrat.woff2', variable: '--montserrat', weight: '100 900', display: 'swap', preload: false });
 
-const description = 'A free Windows app for Deeper Life media units: Bible verses, hymns, message points, lower thirds, countdowns and voice control. December Retreat 2026 screens included.';
+const description = 'A free Windows app for Deeper Life media units: Bible verses, hymns, message points, lower thirds, countdowns, cameras, recording and voice control.';
 
 export const metadata: Metadata = {
   title: { absolute: 'DCLM Present: free church presentation app', template: '%s | DCLM Present' },
   description,
   applicationName: 'DCLM Present',
-  keywords: ['DCLM Present', 'Deeper Life', 'church presentation software', 'December Retreat 2026', 'media unit', 'free Windows app'],
+  keywords: ['DCLM Present', 'Deeper Life', 'church presentation software', 'church projector software', 'media unit', 'free Windows app'],
   openGraph: { type: 'website', siteName: 'DCLM Present', title: 'DCLM Present: free church presentation app', description, url: '/dclmpresents', images: [{ url: '/dclmpresents/shots/og.jpg', width: 1200, height: 630 }] },
   twitter: { card: 'summary_large_image', title: 'DCLM Present: free church presentation app', description, images: ['/dclmpresents/shots/og.jpg'] },
 };
@@ -32,7 +31,7 @@ export default function Layout({ children }: { children: ReactNode }) {
       <Header />
       <main id="main">{children}</main>
       <Footer />
-      <NoticePopup group={GROUP_URL} />
+      <NoticePopup />
     </div>
   );
 }

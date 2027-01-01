@@ -86,7 +86,7 @@ export function FeedbackForm({ version }: { version: string }) {
         {bad && !bad.field && <p className="err" role="alert">{bad.error}</p>}
         <button className="btn btn-red" disabled={state === 'sending'}>{state === 'sending' ? 'Sending…' : 'Send feedback'}</button>
       </form>
-      <p className="small">Only the DCLM Present team reads this. We use your contact only to answer you.</p>
+      <p className="small">Only the DCLM Present team reads this. We use your contact only to answer you. <a href="/dclmpresents/privacy">Privacy</a>.</p>
     </div>
   );
 }

@@ -28,11 +28,12 @@ export default async function Download() {
       </section>
       <section className="dl-help">
         <h2>Installing it</h2>
+        <p className="lead"><b>Already have the app?</b> It updates by itself when the internet is on. If yours is older than version 0.20, install this one over it: your songs and services stay.</p>
         <ol>
           <li><h3>Open the file</h3><p>Double-click the file you downloaded.</p></li>
-          <li><h3>If Windows shows a blue warning</h3><p>Windows warns about new apps it has not seen often. If your file came from the link we sent you, press “More info”, then “Run anyway”.</p></li>
-          <li><h3>Learn how to use it</h3><p>The app shows you around the first time it opens. Then watch the <Link href="/dclmpresents/tutorial">10-minute tutorial</Link>.</p></li>
-          <li><h3>Test before the service</h3><p>Try it with your own projector or vMix a day before you use it live.</p></li>
+          <li><h3>If Windows shows a blue warning</h3><p>Windows warns about new apps it has not seen often. If your file came from the link we sent you, press “More info”, then “Run anyway”. <Link href="/dclmpresents/security#check">Check that the file is the real one</Link>.</p></li>
+          <li><h3>Learn how to use it</h3><p>The app shows you around the first time it opens. Then watch the <Link href="/dclmpresents/tutorial">8‑minute tutorial</Link>.</p></li>
+          <li><h3>Test before the service</h3><p>Try it with your own projector or vMix a day before you use it live. Something not right? See the <Link href="/dclmpresents/questions">questions and answers</Link>.</p></li>
         </ol>
       </section>
     </div>

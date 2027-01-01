@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CONTACT_EMAIL, GROUP_URL } from '@/lib/dclm/site';
 import { Menu } from './Menu';
 
-const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#voice', 'Voice'], ['/dclmpresents/retreat', 'December Retreat'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']];
+const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#new', 'What is new'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/questions', 'Questions'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']];
 
 export function Header() {
   return (
@@ -18,23 +18,29 @@ export function Header() {
   );
 }
 
+const COLUMNS: [string, [string, string][]][] = [
+  ['The app', [['/dclmpresents', 'Home'], ['/dclmpresents#new', 'What is new'], ['/dclmpresents/download', 'Download']]],
+  ['Help', [['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/questions', 'Questions and answers'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']]],
+  ['Trust', [['/dclmpresents/privacy', 'Privacy'], ['/dclmpresents/terms', 'Terms of use'], ['/dclmpresents/credits', 'Rights and credits'], ['/dclmpresents/security', 'Security']]],
+];
+
 export function Footer() {
   return (
     <footer className="foot">
-      <div>
+      <div className="foot-who">
         <p className="foot-name">DCLM Present</p>
         <p>Made by a Deeper Life media worker, for media units in every Deeper Life church.</p>
+        <p className="foot-contact"><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>{GROUP_URL && <a href={GROUP_URL} target="_blank" rel="noopener noreferrer">WhatsApp group</a>}</p>
       </div>
       <nav aria-label="Footer">
-        <Link href="/dclmpresents">The app</Link>
-        <Link href="/dclmpresents/retreat">December Retreat</Link>
-        <Link href="/dclmpresents/tutorial">Tutorial</Link>
-        <Link href="/dclmpresents/download">Download</Link>
-        <Link href="/dclmpresents/feedback">Feedback</Link>
-        <Link href="/dclmpresents#contact">Contact</Link>
-        <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-        {GROUP_URL && <a href={GROUP_URL} target="_blank" rel="noopener noreferrer">WhatsApp group</a>}
+        {COLUMNS.map(([name, links]) => (
+          <div key={name}>
+            <p>{name}</p>
+            <ul>{links.map(([href, t]) => <li key={href}><Link href={href}>{t}</Link></li>)}</ul>
+          </div>
+        ))}
       </nav>
+      <p className="foot-small">Provided by Eaglescroft Limited, Lagos, Nigeria. The name and logo of Deeper Christian Life Ministry belong to the ministry. This is not an official website of the ministry. NDI® is a registered trademark of Vizrt NDI AB.</p>
     </footer>
   );
 }

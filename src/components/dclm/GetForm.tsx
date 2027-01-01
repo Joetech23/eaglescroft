@@ -55,7 +55,7 @@ export function GetForm({ whatsapp, group }: { whatsapp: string; group: string }
           <a className="btn btn-wa" href={whatsapp} target="_blank" rel="noopener noreferrer">Get the link on WhatsApp</a>
         </div>
       )}
-      <p className="small">We use your email to send this link. You get updates only if you tick the box.</p>
+      <p className="small">We use your email to send this link. You get updates only if you tick the box. <a href="/dclmpresents/privacy">Privacy</a> and <a href="/dclmpresents/terms">terms</a>.</p>
     </div>
   );
 }
