@@ -1,1 +1,4 @@
-{ "modules": [{ "id": "watch-night-2026", "name": "Watch Night 2026", "code": "WATCH26", "url": "https://www.eaglescroft.com.ng/dclmpresents/modules/watch-night-2026.dclmpack" }] }
+{ "modules": [
+  { "id": "covenant-sundays-2027", "name": "Covenant Sunday Services", "code": "COVENANT27", "url": "https://www.eaglescroft.com.ng/dclmpresents/modules/covenant-sundays-2027.dclmpack" },
+  { "id": "watch-night-2026", "name": "Watch Night 2026", "code": "WATCH26", "url": "https://www.eaglescroft.com.ng/dclmpresents/modules/watch-night-2026.dclmpack" }
+] }
