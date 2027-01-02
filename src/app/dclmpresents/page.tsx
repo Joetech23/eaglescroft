@@ -19,7 +19,7 @@ const MORE = [
   ['Calm screen', 'Something went wrong? Press Ctrl + E and the church logo covers the projector until you are ready.'],
   ['Check this service', 'Before Sunday, the app tells you if a picture or song is missing, or if words are too long.'],
   ['One file to another PC', 'Take the whole service with its songs, pictures and videos to another computer.'],
-  ['Modules by link', 'Get a whole programme, with its look, songs and order, from one link or code. Or make your own to share.'],
+  ['Modules by link', <>Get a whole programme, with its look, songs and order, from one link or code. <Link href="/dclmpresents/modules">See the modules</Link>, or make your own to share.</>],
   ['PowerPoint, PDF, pictures and video', 'Bring in what other people hand you on the day.'],
   ['Light mode', 'For an older computer. Moving scenery stands still and the words stay smooth.'],
   ['Works offline', 'Bible, hymns, screens and offline voice keep working when the network does not.'],

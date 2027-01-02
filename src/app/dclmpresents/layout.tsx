@@ -3,6 +3,7 @@ import localFont from 'next/font/local';
 import type { ReactNode } from 'react';
 import { Footer, Header } from '@/components/dclm/Chrome';
 import { NoticePopup } from '@/components/dclm/NoticePopup';
+import { NoticeStrip } from '@/components/dclm/NoticeStrip';
 import './dclm.css';
 
 /**
@@ -28,6 +29,7 @@ export default function Layout({ children }: { children: ReactNode }) {
   return (
     <div className={`dp ${archivo.variable} ${montserrat.variable}`}>
       <a href="#main" className="skip">Skip to content</a>
+      <NoticeStrip />
       <Header />
       <main id="main">{children}</main>
       <Footer />

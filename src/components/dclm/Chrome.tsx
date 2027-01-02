@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { CONTACT_EMAIL, GROUP_URL } from '@/lib/dclm/site';
 import { Menu } from './Menu';
 
-const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#new', 'What is new'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/questions', 'Questions'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']];
+const LINKS: [string, string][] = [['/dclmpresents#service', 'What it does'], ['/dclmpresents#new', 'What is new'], ['/dclmpresents/modules', 'Modules'], ['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/questions', 'Questions'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']];
 
 export function Header() {
   return (
@@ -19,7 +19,7 @@ export function Header() {
 }
 
 const COLUMNS: [string, [string, string][]][] = [
-  ['The app', [['/dclmpresents', 'Home'], ['/dclmpresents#new', 'What is new'], ['/dclmpresents/download', 'Download']]],
+  ['The app', [['/dclmpresents', 'Home'], ['/dclmpresents#new', 'What is new'], ['/dclmpresents/modules', 'Modules'], ['/dclmpresents/download', 'Download']]],
   ['Help', [['/dclmpresents/tutorial', 'Tutorial'], ['/dclmpresents/questions', 'Questions and answers'], ['/dclmpresents/feedback', 'Feedback'], ['/dclmpresents#contact', 'Contact']]],
   ['Trust', [['/dclmpresents/privacy', 'Privacy'], ['/dclmpresents/terms', 'Terms of use'], ['/dclmpresents/credits', 'Rights and credits'], ['/dclmpresents/security', 'Security']]],
 ];

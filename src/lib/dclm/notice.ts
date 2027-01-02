@@ -1,15 +1,20 @@
 /**
- * The short notice in the pop-up on /dclmpresents. Each visitor sees it once.
+ * The short notice in the pop-up and in the strip at the top of the DCLM Present pages. Each visitor sees the pop-up once.
  * To announce something new, change the text here and change `id`, and everyone sees the pop-up again.
+ * After the day in `until` both stop by themselves.
  */
 export const NOTICE = {
-  id: 'version-0-21-4',
-  tag: 'New version',
-  count: '0.21.4',
-  title: 'is ready.',
-  body: 'A Simple screen for new volunteers, five themes, a better stage screen, cameras, recording and better voice.',
-  steps: [
-    ['Already have the app?', 'Open it with the internet on. When it asks, press Restart to update. Your songs and services stay.'],
-    ['Something not clear?', 'The new Questions and answers page has the steps.'],
-  ] as [string, string][],
+  id: 'covenant-sundays-2027',
+  until: '2027-01-31',
+  tag: 'New module',
+  title: 'Covenant Sunday Services',
+  body: 'The screens for every Sunday in January are ready: the moving title, countdown, hymns and order of service.',
+  code: 'COVENANT27',
+  how: 'In DCLM Present 0.21.4, open Modules and type this code.',
+  picture: '/dclmpresents/modules/pictures/covenant-title.webp',
+  link: '/dclmpresents/modules',
+  strip: 'The Covenant Sunday Services screens are ready.',
 };
+
+/** True until the end of the last day, by the clock of the visitor. */
+export const noticeIsOn = () => Date.now() < new Date(`${NOTICE.until}T23:59:59`).getTime();
