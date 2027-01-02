@@ -72,7 +72,7 @@ export default function Navbar() {
                   <Link
                     href={l.href}
                     className={cn(
-                      'relative rounded-full px-4 py-2 text-sm font-medium transition-colors',
+                      'relative rounded-full px-2 py-2 text-sm font-medium transition-colors min-[1140px]:px-4',
                       active ? 'text-navy' : 'text-navy/60 hover:text-navy',
                     )}
                   >

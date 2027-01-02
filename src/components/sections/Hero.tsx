@@ -75,16 +75,15 @@ export default function Hero() {
 
           <motion.h1 custom={1} variants={rise} initial="hidden" animate="show"
             className="mt-6 font-display font-semibold text-navy"
-            style={{ fontSize: 'clamp(2.25rem,4.8vw,3.5rem)', lineHeight: 1.04, letterSpacing: '-0.03em' }}>
+            style={{ fontSize: 'clamp(min(2.25rem,8.4vw),4.3vw,3.5rem)', lineHeight: 1.04, letterSpacing: '-0.03em' }}>
             Digital solutions that{' '}
             <span className="relative inline-block text-transparent" style={{ background: 'linear-gradient(100deg,#1d4ed8,#2563EB 60%,#3b82f6)', WebkitBackgroundClip: 'text', backgroundClip: 'text' }}>
-              grow your business
-              <svg viewBox="0 0 320 22" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-3.5 w-full overflow-visible">
+              grow your business<span className="text-navy">.</span>
+              <svg viewBox="0 0 320 22" preserveAspectRatio="none" className="absolute -bottom-1.5 left-0 h-3.5 w-[calc(100%-0.28em)] overflow-visible">
                 <motion.path d="M3 17 C 90 9, 210 4, 317 4" fill="none" stroke="#2563EB" strokeWidth="3" strokeLinecap="round"
                   initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.9, duration: 1.1, ease: [0.22, 1, 0.36, 1] }} />
               </svg>
             </span>
-            .
           </motion.h1>
 
           <motion.p custom={2} variants={rise} initial="hidden" animate="show"
