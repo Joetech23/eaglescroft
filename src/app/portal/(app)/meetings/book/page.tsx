@@ -7,7 +7,8 @@ import type { Person } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'Book a meeting' }
 
-export default async function BookPage({ searchParams }: { searchParams: { error?: string; host?: string } }) {
+export default async function BookPage(props: { searchParams: Promise<{ error?: string; host?: string }> }) {
+  const searchParams = await props.searchParams
   const { supabase, isTeam } = await getViewer()
   const [{ data: team }, { data: avail }, { data: projects }] = await Promise.all([
     supabase.from('profiles').select(personSelect).in('role', ['admin', 'staff']).order('full_name'),

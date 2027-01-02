@@ -8,7 +8,8 @@ import type { Profile } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'New project' }
 
-export default async function NewProjectPage({ searchParams }: { searchParams: { error?: string } }) {
+export default async function NewProjectPage(props: { searchParams: Promise<{ error?: string }> }) {
+  const searchParams = await props.searchParams
   const { supabase } = await requireTeam()
   const { data } = await supabase.from('profiles').select('*').eq('role', 'client').order('full_name')
   const clients = (data ?? []) as Profile[]

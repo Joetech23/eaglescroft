@@ -17,7 +17,8 @@ const notices: Record<string, { tone: 'green' | 'red'; text: string }> = {
   'error=create': { tone: 'red', text: 'Couldn’t create the account.' },
 }
 
-export default async function TeamPage({ searchParams }: { searchParams: Record<string, string> }) {
+export default async function TeamPage(props: { searchParams: Promise<Record<string, string>> }) {
+  const searchParams = await props.searchParams
   const { supabase, user } = await requireAdmin()
   const { data } = await supabase.from('profiles').select('*').in('role', ['admin', 'staff']).order('full_name')
   const team = (data ?? []) as Profile[]

@@ -23,7 +23,11 @@ const notices: Record<string, { tone: 'green' | 'red' | 'blue'; text: string }> 
   failed: { tone: 'red', text: 'The payment didn’t go through. No money was taken, so please try again.' },
 }
 
-export default async function InvoicePage({ params, searchParams }: { params: { id: string }; searchParams: { status?: string; error?: string } }) {
+export default async function InvoicePage(
+  props: { params: Promise<{ id: string }>; searchParams: Promise<{ status?: string; error?: string }> }
+) {
+  const searchParams = await props.searchParams
+  const params = await props.params
   const { supabase, profile } = await getViewer()
   const { data } = await supabase
     .from('invoices')

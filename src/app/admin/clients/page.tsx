@@ -16,7 +16,8 @@ const messages: Record<string, { tone: 'green' | 'red'; text: string }> = {
   'error=create': { tone: 'red', text: 'Couldn’t create the account. Check the service key is configured.' },
 }
 
-export default async function ClientsPage({ searchParams }: { searchParams: Record<string, string> }) {
+export default async function ClientsPage(props: { searchParams: Promise<Record<string, string>> }) {
+  const searchParams = await props.searchParams
   const { supabase } = await requireTeam()
   const [{ data: cs }, { data: ps }] = await Promise.all([
     supabase.from('profiles').select('*').order('created_at', { ascending: false }),

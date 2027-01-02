@@ -23,7 +23,8 @@ function googleCalendarUrl(m: Meeting) {
   return `https://calendar.google.com/calendar/render?${p}`
 }
 
-export default async function MeetingsPage({ searchParams }: { searchParams: { booked?: string; cancelled?: string } }) {
+export default async function MeetingsPage(props: { searchParams: Promise<{ booked?: string; cancelled?: string }> }) {
+  const searchParams = await props.searchParams
   const { supabase, profile } = await getViewer()
   const { data } = await supabase.from('meetings').select('*').order('starts_at', { ascending: false }).limit(60)
   const meetings = (data ?? []) as Meeting[]

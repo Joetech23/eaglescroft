@@ -14,13 +14,15 @@ export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const params = await props.params
   const p = getProject(params.slug)
   if (!p) return { title: 'Case Study' }
   return { title: `${p.title} | Case Study`, description: p.description }
 }
 
-export default function CaseStudyPage({ params }: { params: { slug: string } }) {
+export default async function CaseStudyPage(props: { params: Promise<{ slug: string }> }) {
+  const params = await props.params
   const project = getProject(params.slug)
   if (!project) notFound()
 

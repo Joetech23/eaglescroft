@@ -14,7 +14,8 @@ const filters = [
   { key: 'all', label: 'All' },
 ] as const
 
-export default async function AdminProjects({ searchParams }: { searchParams: { show?: string } }) {
+export default async function AdminProjects(props: { searchParams: Promise<{ show?: string }> }) {
+  const searchParams = await props.searchParams
   const { supabase } = await requireTeam()
   const show = filters.some((f) => f.key === searchParams.show) ? searchParams.show! : 'active'
 

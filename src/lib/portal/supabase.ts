@@ -9,8 +9,8 @@ const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ?? ''
 export const portalConfigured = Boolean(url && anonKey)
 
 /** Per-request client acting as the signed-in user — every query goes through row-level security. */
-export function createClient() {
-  const cookieStore = cookies()
+export async function createClient() {
+  const cookieStore = await cookies()
   return createServerClient(url, anonKey, {
     cookies: {
       getAll() {
@@ -20,7 +20,7 @@ export function createClient() {
         try {
           toSet.forEach(({ name, value, options }) => cookieStore.set(name, value, options))
         } catch {
-          // Called from a Server Component: the middleware refreshes the session instead.
+          // Called from a Server Component: the proxy (src/proxy.ts) refreshes the session instead.
         }
       },
     },

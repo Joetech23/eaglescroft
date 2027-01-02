@@ -7,7 +7,7 @@ export const isTeamRole = (role: Profile['role']) => role === 'admin' || role ==
 
 /** The signed-in user + profile for this request (cached). Redirects to login when signed out. */
 export const getViewer = cache(async () => {
-  const supabase = createClient()
+  const supabase = await createClient()
   // getClaims verifies the access token's signature locally against the project's public
   // signing key (ES256, cached), so there is no Auth-server round trip per page. Tokens signed
   // with the legacy HS256 secret (e.g. the local dev stack) fall back to a getUser() call.

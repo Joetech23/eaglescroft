@@ -35,7 +35,11 @@ const messages: Record<string, { tone: 'green' | 'red'; text: string }> = {
   'error=invoice': { tone: 'red', text: 'Add at least one line item with an amount.' },
 }
 
-export default async function AdminProjectPage({ params, searchParams }: { params: { id: string }; searchParams: Record<string, string> }) {
+export default async function AdminProjectPage(
+  props: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string>> }
+) {
+  const searchParams = await props.searchParams
+  const params = await props.params
   const { supabase, profile: viewer } = await requireTeam()
   const isAdmin = viewer.role === 'admin'
   const { data: row } = await supabase.from('projects').select('*').eq('id', params.id).maybeSingle()

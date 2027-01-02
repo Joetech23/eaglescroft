@@ -140,7 +140,7 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${inter.variable} ${mono.variable} ${raleway.variable} ${sora.variable}`}>
+    <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${mono.variable} ${raleway.variable} ${sora.variable}`}>
       <body>
         <TagManager id={GTM_ID} />
         <JsonLd data={[orgJsonLd, websiteJsonLd]} />

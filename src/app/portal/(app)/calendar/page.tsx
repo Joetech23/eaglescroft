@@ -12,7 +12,8 @@ type Event = { date: string; label: string; kind: 'meeting' | 'milestone' | 'tas
 const kindStyle = { meeting: 'bg-navy text-white', milestone: 'bg-gold-400/15 text-gold-600', task: 'bg-indigo-ink/10 text-indigo-ink' }
 const lagosDate = (iso: string) => new Date(new Date(iso).getTime() + 60 * 60_000).toISOString().slice(0, 10)
 
-export default async function CalendarPage({ searchParams }: { searchParams: { m?: string } }) {
+export default async function CalendarPage(props: { searchParams: Promise<{ m?: string }> }) {
+  const searchParams = await props.searchParams
   const { supabase, profile, isTeam } = await getViewer()
   const todayIso = lagosDate(new Date().toISOString())
   const month = /^\d{4}-\d{2}$/.test(searchParams.m ?? '') ? searchParams.m! : todayIso.slice(0, 7)

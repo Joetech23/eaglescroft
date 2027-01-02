@@ -12,7 +12,8 @@ import type { Message, Person } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'Messages' }
 
-export default async function ThreadPage({ params }: { params: { projectId: string } }) {
+export default async function ThreadPage(props: { params: Promise<{ projectId: string }> }) {
+  const params = await props.params
   const { supabase, user, profile, isTeam } = await getViewer()
   const { data: project } = await supabase.from('projects').select('id, title, client_id').eq('id', params.projectId).maybeSingle()
   if (!project) notFound()

@@ -6,7 +6,7 @@ export async function GET(request: NextRequest) {
   const params = request.nextUrl.searchParams
   const next = params.get('next') ?? '/portal'
   const safeNext = next.startsWith('/portal') || next.startsWith('/admin') ? next : '/portal'
-  const supabase = createClient()
+  const supabase = await createClient()
 
   const code = params.get('code')
   const tokenHash = params.get('token_hash')

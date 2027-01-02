@@ -29,7 +29,11 @@ const notices: Record<string, { tone: 'green' | 'red'; text: string }> = {
   'error=review': { tone: 'red', text: 'Please choose a rating from 1 to 5.' },
 }
 
-export default async function ProjectPage({ params, searchParams }: { params: { id: string }; searchParams: Record<string, string> }) {
+export default async function ProjectPage(
+  props: { params: Promise<{ id: string }>; searchParams: Promise<Record<string, string>> }
+) {
+  const searchParams = await props.searchParams
+  const params = await props.params
   const { supabase, user, isTeam } = await getViewer()
   const tab = searchParams.tab === 'tasks' ? 'tasks' : 'overview'
 

@@ -11,7 +11,8 @@ import type { Ticket, TicketMessage } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'Ticket' }
 
-export default async function TicketPage({ params }: { params: { id: string; ticketId: string } }) {
+export default async function TicketPage(props: { params: Promise<{ id: string; ticketId: string }> }) {
+  const params = await props.params
   const { supabase, user, profile } = await getViewer()
   const [{ data: t }, { data: msgs }, { data: project }] = await Promise.all([
     supabase.from('tickets').select('*').eq('id', params.ticketId).eq('project_id', params.id).maybeSingle(),

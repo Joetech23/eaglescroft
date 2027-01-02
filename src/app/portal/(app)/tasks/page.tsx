@@ -9,7 +9,8 @@ import type { Person, Task } from '@/lib/portal/types'
 
 export const metadata: Metadata = { title: 'Tasks' }
 
-export default async function TasksPage({ searchParams }: { searchParams: { view?: string } }) {
+export default async function TasksPage(props: { searchParams: Promise<{ view?: string }> }) {
+  const searchParams = await props.searchParams
   const { supabase, profile, isTeam } = await getViewer()
   const view = searchParams.view === 'all' ? 'all' : 'mine'
 

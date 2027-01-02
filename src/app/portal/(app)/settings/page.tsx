@@ -19,7 +19,8 @@ const notices: Record<string, { tone: 'green' | 'red'; text: string }> = {
   'error=profile': { tone: 'red', text: 'Couldn’t save your profile. Please try again.' },
 }
 
-export default async function SettingsPage({ searchParams }: { searchParams: Record<string, string> }) {
+export default async function SettingsPage(props: { searchParams: Promise<Record<string, string>> }) {
+  const searchParams = await props.searchParams
   const { supabase, profile, isTeam } = await getViewer()
   const { data: blocks } = isTeam ? await supabase.from('availability').select('*').eq('user_id', profile.id) : { data: [] }
   const byDay = new Map(((blocks ?? []) as AvailabilityBlock[]).map((b) => [b.weekday, b]))

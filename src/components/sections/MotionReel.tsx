@@ -18,7 +18,7 @@ type Slide = {
   window: string
   href: string
   cta: string
-  panel: () => JSX.Element
+  panel: () => React.JSX.Element
   /** Real footage beats a mock for motion work — when set, it replaces `panel`. */
   video?: { src: string; poster: string; length: string }
   /** how long the slide stays up (defaults to ROTATE_MS) */

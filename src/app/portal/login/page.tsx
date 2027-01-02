@@ -20,9 +20,12 @@ const errors: Record<string, string> = {
   link: 'That sign-in link has expired. Request a new code below.',
 }
 
-export default function LoginPage({ searchParams }: { searchParams: { step?: string; error?: string; next?: string } }) {
+export default async function LoginPage(
+  props: { searchParams: Promise<{ step?: string; error?: string; next?: string }> }
+) {
+  const searchParams = await props.searchParams
   if (!portalConfigured) return <PortalSoon />
-  const codeStep = searchParams.step === 'code' && Boolean(cookies().get('es_portal_login'))
+  const codeStep = searchParams.step === 'code' && Boolean((await cookies()).get('es_portal_login'))
   const error = searchParams.error ? errors[searchParams.error] : null
   const next = searchParams.next ?? ''
 

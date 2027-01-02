@@ -16,8 +16,8 @@ import type { Invoice } from '@/lib/portal/types'
 
 const LOGIN_EMAIL_COOKIE = 'es_portal_login'
 
-function origin() {
-  const h = headers()
+async function origin() {
+  const h = await headers()
   const host = h.get('x-forwarded-host') ?? h.get('host')
   const proto = h.get('x-forwarded-proto') ?? (host?.startsWith('localhost') ? 'http' : 'https')
   return process.env.NEXT_PUBLIC_SITE_URL && !host?.startsWith('localhost') ? process.env.NEXT_PUBLIC_SITE_URL : `${proto}://${host}`
@@ -29,36 +29,38 @@ export async function sendLoginCode(formData: FormData) {
   const email = z.string().trim().toLowerCase().email().safeParse(formData.get('email'))
   if (!email.success) redirect('/portal/login?error=email')
 
-  const supabase = createClient()
+  const supabase = await createClient()
   // shouldCreateUser: false — portal accounts are created by Eaglescroft, never self-registered.
   // The response is ignored on purpose so the page never reveals whether an email has an account.
   await supabase.auth.signInWithOtp({
     email: email.data,
-    options: { shouldCreateUser: false, emailRedirectTo: `${origin()}/auth/callback?next=/portal` },
+    options: { shouldCreateUser: false, emailRedirectTo: `${await origin()}/auth/callback?next=/portal` },
   })
 
-  cookies().set(LOGIN_EMAIL_COOKIE, email.data, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 60 * 30, path: '/portal' })
+  const cookieStore = await cookies()
+  cookieStore.set(LOGIN_EMAIL_COOKIE, email.data, { httpOnly: true, sameSite: 'lax', secure: process.env.NODE_ENV === 'production', maxAge: 60 * 30, path: '/portal' })
   const next = String(formData.get('next') || '')
   redirect(`/portal/login?step=code${next.startsWith('/') ? `&next=${encodeURIComponent(next)}` : ''}`)
 }
 
 export async function verifyLoginCode(formData: FormData) {
-  const email = cookies().get(LOGIN_EMAIL_COOKIE)?.value
+  const cookieStore = await cookies()
+  const email = cookieStore.get(LOGIN_EMAIL_COOKIE)?.value
   const token = String(formData.get('code') || '').replace(/\D/g, '')
   if (!email) redirect('/portal/login?error=expired')
   if (token.length < 6 || token.length > 10) redirect('/portal/login?step=code&error=code')
 
-  const supabase = createClient()
+  const supabase = await createClient()
   const { error } = await supabase.auth.verifyOtp({ email, token, type: 'email' })
   if (error) redirect('/portal/login?step=code&error=code')
 
-  cookies().delete({ name: LOGIN_EMAIL_COOKIE, path: '/portal' })
+  cookieStore.delete({ name: LOGIN_EMAIL_COOKIE, path: '/portal' })
   const next = String(formData.get('next') || '')
   redirect(next.startsWith('/portal') || next.startsWith('/admin') ? next : '/portal')
 }
 
 export async function signOut() {
-  const supabase = createClient()
+  const supabase = await createClient()
   await supabase.auth.signOut()
   redirect('/portal/login')
 }
@@ -182,7 +184,7 @@ export async function payInvoice(invoiceId: string) {
       amountMinor: amount,
       currency: invoice.currency,
       reference: `${invoice.number}-${randomUUID().slice(0, 8)}`,
-      callbackUrl: `${origin()}/portal/payments/callback`,
+      callbackUrl: `${await origin()}/portal/payments/callback`,
       metadata: { invoice_id: invoice.id, invoice_number: invoice.number },
     })
     authorizationUrl = tx.authorization_url

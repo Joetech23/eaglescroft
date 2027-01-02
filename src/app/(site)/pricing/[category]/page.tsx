@@ -13,7 +13,8 @@ export function generateStaticParams() {
   return pricingCategories.map((c) => ({ category: c.slug }))
 }
 
-export function generateMetadata({ params }: { params: { category: string } }): Metadata {
+export async function generateMetadata(props: { params: Promise<{ category: string }> }): Promise<Metadata> {
+  const params = await props.params
   const cat = getPricingCategory(params.category)
   if (!cat) return { title: 'Pricing' }
   return {
@@ -24,7 +25,8 @@ export function generateMetadata({ params }: { params: { category: string } }): 
   }
 }
 
-export default function PricingCategoryPage({ params }: { params: { category: string } }) {
+export default async function PricingCategoryPage(props: { params: Promise<{ category: string }> }) {
+  const params = await props.params
   const cat = getPricingCategory(params.category)
   if (!cat) notFound()
 
