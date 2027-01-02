@@ -2,11 +2,11 @@ import type { Metadata } from 'next'
 import { Inter, JetBrains_Mono, Raleway, Sora } from 'next/font/google'
 import './globals.css'
 import JsonLd from '@/components/seo/JsonLd'
-import TagManager from '@/components/seo/TagManager'
+import Tracking from '@/components/seo/Tracking'
 import { siteConfig } from '@/lib/site'
 import { services } from '@/lib/services'
 
-/** Google Tag Manager container */
+/** Google Tag Manager container, loaded only after the visitor agrees */
 const GTM_ID = 'GTM-MRZS3TD6'
 
 const inter = Inter({
@@ -142,9 +142,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" data-scroll-behavior="smooth" suppressHydrationWarning className={`${inter.variable} ${mono.variable} ${raleway.variable} ${sora.variable}`}>
       <body>
-        <TagManager id={GTM_ID} />
         <JsonLd data={[orgJsonLd, websiteJsonLd]} />
         {children}
+        <Tracking id={GTM_ID} />
       </body>
     </html>
   )

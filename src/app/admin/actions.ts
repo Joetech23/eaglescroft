@@ -144,6 +144,11 @@ export async function updateProject(projectId: string, formData: FormData) {
   redirect(`/admin/projects/${projectId}?${error ? 'error=update' : 'saved=project'}`)
 }
 
+/*
+ * Small buttons on the project page (timeline, updates, tickets, files, invoice status) only refresh the page.
+ * A redirect would rebuild it, and words typed in another box would be lost.
+ */
+
 /* ─── Timeline ──────────────────────────────────────────────────────────── */
 
 export async function addMilestone(projectId: string, formData: FormData) {
@@ -154,21 +159,18 @@ export async function addMilestone(projectId: string, formData: FormData) {
     await supabase.from('milestones').insert({ project_id: projectId, title, due_date: str(formData, 'due_date') || null, sort: count ?? 0 })
   }
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#timeline`)
 }
 
 export async function setMilestoneStatus(projectId: string, milestoneId: string, status: MilestoneStatus) {
   const { supabase } = await requireTeam()
   await supabase.from('milestones').update({ status }).eq('id', milestoneId)
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#timeline`)
 }
 
 export async function deleteMilestone(projectId: string, milestoneId: string) {
   const { supabase } = await requireTeam()
   await supabase.from('milestones').delete().eq('id', milestoneId)
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#timeline`)
 }
 
 export async function postUpdate(projectId: string, formData: FormData) {
@@ -180,7 +182,6 @@ export async function postUpdate(projectId: string, formData: FormData) {
     if (p) await notify({ userIds: [p.client_id], kind: 'update', title: `New update · ${p.title}`, body: body.slice(0, 180), link: `/portal/projects/${projectId}` })
   }
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#updates`)
 }
 
 /* ─── Tickets ───────────────────────────────────────────────────────────── */
@@ -190,7 +191,6 @@ export async function setTicketStatus(projectId: string, ticketId: string, statu
   const { data: t } = await supabase.from('tickets').update({ status }).eq('id', ticketId).select('author_id, title').single()
   if (t?.author_id && status === 'resolved') await notify({ userIds: [t.author_id], kind: 'ticket', title: `Resolved: ${t.title}`, link: `/portal/projects/${projectId}/tickets/${ticketId}` })
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#tickets`)
 }
 
 /* ─── Invoices & payments ───────────────────────────────────────────────── */
@@ -235,7 +235,6 @@ export async function setInvoiceStatus(projectId: string, invoiceId: string, sta
     .eq('id', invoiceId)
   if (status === 'sent') await notifyInvoice(invoiceId)
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#billing`)
 }
 
 export async function recordManualPayment(projectId: string, invoiceId: string, formData: FormData) {
@@ -285,7 +284,6 @@ export async function deleteDocument(projectId: string, documentId: string) {
     await supabase.from('documents').delete().eq('id', documentId)
   }
   revalidatePath(`/admin/projects/${projectId}`)
-  redirect(`/admin/projects/${projectId}#files`)
 }
 
 async function notifyInvoice(invoiceId: string) {
