@@ -7,11 +7,11 @@ import list from '../../../public/dclmpresents/modules.json';
  */
 const ABOUT = [
   {
-    id: 'covenant-sundays-2027', dates: 'Sundays 3, 10, 17, 24 and 31 January 2027', until: '2027-01-31', published: '2 January 2027', version: '1.1', size: '11 MB',
+    id: 'covenant-sundays-2027', dates: 'Sundays 3, 10, 17, 24 and 31 January 2027', until: '2027-01-31', published: '2 January 2027', version: '1.2', size: '11 MB',
     text: 'The screens for the Covenant Sunday Services, in the gold of the official flyer. For Adult and for Campus, each with its own logo and colours.',
     title: 'covenant-title', alt: 'The title screen: Covenant Sunday Services 2027, with the dates 3, 10, 17, 24 and 31 January',
     screens: [['covenant-countdown', 'A countdown to the service on a gold medallion'], ['covenant-hymn', 'A verse of GHS 124 in the Campus colours'], ['covenant-verse', '2 Timothy 3:1 in large letters']],
-    inside: ['Moving title and a countdown to 8:00 am', 'The order of service for 3 January, which you can change for the other Sundays', 'GHS 124, 125 and 215', 'Bible reading: 2 Timothy 3 and 4', 'Screens for verses, hymns, points and lower thirds'],
+    inside: ['Moving title and a countdown to 8:00 am', 'The order of service for 3 January, which you can change for the other Sundays', 'GHS 124, 125 and 215', 'Bible reading: 2 Timothy 3 and 4', 'Tithe and offering, with a place for the account details of your church', 'Screens for verses, hymns, points and lower thirds'],
   },
   {
     id: 'watch-night-2026', dates: 'Thursday 31 December 2026', until: '2027-01-01', published: '31 December 2026', version: '1.0', size: '4 MB',
